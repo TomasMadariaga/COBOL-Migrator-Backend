@@ -1,0 +1,65 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. NIVEL6.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 PRESTAMO.
+          05 SALDO          PIC S9(7)V99 VALUE 12000.00.
+          05 TASA-MENSUAL   PIC 9V9999   VALUE 0.0100.
+          05 CUOTA          PIC 9(5)V99  VALUE 2100.00.
+       01 PERIODO           PIC 99       VALUE 0.
+       01 INTERES           PIC 9(5)V99  VALUE 0.
+       01 AMORTIZACION      PIC S9(7)V99 VALUE 0.
+       01 PAGO-REAL         PIC 9(7)V99  VALUE 0.
+       01 TOTAL-INTERES     PIC 9(7)V99  VALUE 0.
+       01 TOTAL-PAGADO      PIC 9(7)V99  VALUE 0.
+       01 SALDO-ED          PIC ZZ,ZZ9.99.
+       01 INTERES-ED        PIC ZZ,ZZ9.99.
+       01 PAGO-ED           PIC ZZ,ZZ9.99.
+       01 ESTADO            PIC X(10)    VALUE SPACES.
+          88 LIQUIDADO      VALUE "LIQUIDADO".
+       01 RIESGO            PIC 9(3)     VALUE 0.
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           PERFORM UNTIL SALDO <= 0 OR PERIODO >= 12
+               PERFORM PROCESAR-PERIODO
+               PERFORM MOSTRAR-LINEA
+           END-PERFORM.
+           PERFORM CIERRE.
+           STOP RUN.
+       PROCESAR-PERIODO.
+           ADD 1 TO PERIODO.
+           COMPUTE INTERES ROUNDED = SALDO * TASA-MENSUAL.
+           IF SALDO + INTERES <= CUOTA
+               COMPUTE PAGO-REAL = SALDO + INTERES
+           ELSE
+               MOVE CUOTA TO PAGO-REAL
+           END-IF.
+           COMPUTE AMORTIZACION = PAGO-REAL - INTERES.
+           SUBTRACT AMORTIZACION FROM SALDO.
+           ADD INTERES TO TOTAL-INTERES.
+           ADD PAGO-REAL TO TOTAL-PAGADO.
+       MOSTRAR-LINEA.
+           MOVE PAGO-REAL TO PAGO-ED.
+           MOVE INTERES TO INTERES-ED.
+           MOVE SALDO TO SALDO-ED.
+           DISPLAY "PERIODO " PERIODO " PAGO " PAGO-ED
+                   " INT " INTERES-ED " SALDO " SALDO-ED.
+       CIERRE.
+           IF SALDO = 0
+               MOVE "LIQUIDADO" TO ESTADO
+           ELSE
+               MOVE "PENDIENTE" TO ESTADO
+           END-IF.
+           IF LIQUIDADO
+               DISPLAY "PRESTAMO LIQUIDADO EN " PERIODO " PERIODOS"
+           ELSE
+               DISPLAY "PRESTAMO PENDIENTE"
+           END-IF.
+           DISPLAY "TOTAL INTERES: " TOTAL-INTERES.
+           DISPLAY "TOTAL PAGADO:  " TOTAL-PAGADO.
+           COMPUTE RIESGO = TOTAL-INTERES * 10
+               ON SIZE ERROR
+                   DISPLAY "RIESGO: DESBORDE"
+               NOT ON SIZE ERROR
+                   DISPLAY "RIESGO: " RIESGO
+           END-COMPUTE.

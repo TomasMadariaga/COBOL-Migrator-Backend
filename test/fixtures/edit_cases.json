@@ -1,0 +1,397 @@
+[
+ {
+  "value": "2100",
+  "pic": "ZZ,ZZ9.99",
+  "expected": " 2,100.00"
+ },
+ {
+  "value": "120.2",
+  "pic": "ZZ,ZZ9.99",
+  "expected": "   120.20"
+ },
+ {
+  "value": "0",
+  "pic": "ZZ,ZZ9.99",
+  "expected": "     0.00"
+ },
+ {
+  "value": "0.5",
+  "pic": "ZZ,ZZ9.99",
+  "expected": "     0.50"
+ },
+ {
+  "value": "12345.67",
+  "pic": "ZZ,ZZ9.99",
+  "expected": "12,345.67"
+ },
+ {
+  "value": "123456.78",
+  "pic": "ZZ,ZZ9.99",
+  "expected": "23,456.78"
+ },
+ {
+  "value": "-5.5",
+  "pic": "ZZ,ZZ9.99",
+  "expected": "     5.50"
+ },
+ {
+  "value": "3.678",
+  "pic": "ZZ,ZZ9.99",
+  "expected": "     3.67"
+ },
+ {
+  "value": "9",
+  "pic": "ZZ,ZZ9.99",
+  "expected": "     9.00"
+ },
+ {
+  "value": "100",
+  "pic": "ZZ,ZZ9.99",
+  "expected": "   100.00"
+ },
+ {
+  "value": "0",
+  "pic": "ZZZ9",
+  "expected": "   0"
+ },
+ {
+  "value": "12",
+  "pic": "ZZZ9",
+  "expected": "  12"
+ },
+ {
+  "value": "1234",
+  "pic": "ZZZ9",
+  "expected": "1234"
+ },
+ {
+  "value": "-7",
+  "pic": "ZZZ9",
+  "expected": "   7"
+ },
+ {
+  "value": "5",
+  "pic": "99999.99",
+  "expected": "00005.00"
+ },
+ {
+  "value": "123.456",
+  "pic": "99999.99",
+  "expected": "00123.45"
+ },
+ {
+  "value": "42.5",
+  "pic": "9(5).99",
+  "expected": "00042.50"
+ },
+ {
+  "value": "5",
+  "pic": "$ZZ,ZZ9.99",
+  "expected": "$     5.00"
+ },
+ {
+  "value": "1234.5",
+  "pic": "$ZZ,ZZ9.99",
+  "expected": "$ 1,234.50"
+ },
+ {
+  "value": "0",
+  "pic": "$ZZ,ZZ9.99",
+  "expected": "$     0.00"
+ },
+ {
+  "value": "5",
+  "pic": "$$,$$9.99",
+  "expected": "    $5.00"
+ },
+ {
+  "value": "1234.5",
+  "pic": "$$,$$9.99",
+  "expected": "$1,234.50"
+ },
+ {
+  "value": "0",
+  "pic": "$$,$$9.99",
+  "expected": "    $0.00"
+ },
+ {
+  "value": "0.5",
+  "pic": "$$,$$9.99",
+  "expected": "    $0.50"
+ },
+ {
+  "value": "12.34",
+  "pic": "$$,$$9.99",
+  "expected": "   $12.34"
+ },
+ {
+  "value": "99999",
+  "pic": "$$,$$9.99",
+  "expected": "$9,999.00"
+ },
+ {
+  "value": "123456.78",
+  "pic": "$$$,$$9.99",
+  "expected": "$23,456.78"
+ },
+ {
+  "value": "1.5",
+  "pic": "$$$,$$9.99",
+  "expected": "     $1.50"
+ },
+ {
+  "value": "0",
+  "pic": "$$$,$$9.99",
+  "expected": "     $0.00"
+ },
+ {
+  "value": "-5",
+  "pic": "---,--9.99",
+  "expected": "     -5.00"
+ },
+ {
+  "value": "5",
+  "pic": "---,--9.99",
+  "expected": "      5.00"
+ },
+ {
+  "value": "-1234.5",
+  "pic": "---,--9.99",
+  "expected": " -1,234.50"
+ },
+ {
+  "value": "0",
+  "pic": "---,--9.99",
+  "expected": "      0.00"
+ },
+ {
+  "value": "-0.5",
+  "pic": "---,--9.99",
+  "expected": "     -0.50"
+ },
+ {
+  "value": "1234.5",
+  "pic": "---,--9.99",
+  "expected": "  1,234.50"
+ },
+ {
+  "value": "-5",
+  "pic": "+++,++9.99",
+  "expected": "     -5.00"
+ },
+ {
+  "value": "5",
+  "pic": "+++,++9.99",
+  "expected": "     +5.00"
+ },
+ {
+  "value": "1234.5",
+  "pic": "+++,++9.99",
+  "expected": " +1,234.50"
+ },
+ {
+  "value": "-12.34",
+  "pic": "+++,++9.99",
+  "expected": "    -12.34"
+ },
+ {
+  "value": "-5",
+  "pic": "--9.99",
+  "expected": " -5.00"
+ },
+ {
+  "value": "5",
+  "pic": "--9.99",
+  "expected": "  5.00"
+ },
+ {
+  "value": "-0.001",
+  "pic": "--9.99",
+  "expected": "  0.00"
+ },
+ {
+  "value": "-99.99",
+  "pic": "--9.99",
+  "expected": "-99.99"
+ },
+ {
+  "value": "-5",
+  "pic": "ZZ9.99-",
+  "expected": "  5.00-"
+ },
+ {
+  "value": "5",
+  "pic": "ZZ9.99-",
+  "expected": "  5.00 "
+ },
+ {
+  "value": "0",
+  "pic": "ZZ9.99-",
+  "expected": "  0.00 "
+ },
+ {
+  "value": "-5",
+  "pic": "ZZ9.99+",
+  "expected": "  5.00-"
+ },
+ {
+  "value": "5",
+  "pic": "ZZ9.99+",
+  "expected": "  5.00+"
+ },
+ {
+  "value": "-5",
+  "pic": "ZZ9.99CR",
+  "expected": "  5.00CR"
+ },
+ {
+  "value": "5",
+  "pic": "ZZ9.99CR",
+  "expected": "  5.00  "
+ },
+ {
+  "value": "-5",
+  "pic": "ZZ9.99DB",
+  "expected": "  5.00DB"
+ },
+ {
+  "value": "5",
+  "pic": "ZZ9.99DB",
+  "expected": "  5.00  "
+ },
+ {
+  "value": "-5",
+  "pic": "-ZZ9.99",
+  "expected": "-  5.00"
+ },
+ {
+  "value": "5",
+  "pic": "-ZZ9.99",
+  "expected": "   5.00"
+ },
+ {
+  "value": "-5",
+  "pic": "+ZZ9.99",
+  "expected": "-  5.00"
+ },
+ {
+  "value": "5",
+  "pic": "+ZZ9.99",
+  "expected": "+  5.00"
+ },
+ {
+  "value": "5",
+  "pic": "**,**9.99",
+  "expected": "*****5.00"
+ },
+ {
+  "value": "1234.5",
+  "pic": "**,**9.99",
+  "expected": "*1,234.50"
+ },
+ {
+  "value": "0",
+  "pic": "**,**9.99",
+  "expected": "*****0.00"
+ },
+ {
+  "value": "0",
+  "pic": "***9",
+  "expected": "***0"
+ },
+ {
+  "value": "7",
+  "pic": "***9",
+  "expected": "***7"
+ },
+ {
+  "value": "0",
+  "pic": "ZZZ,ZZZ",
+  "expected": "       "
+ },
+ {
+  "value": "5",
+  "pic": "ZZZ,ZZZ",
+  "expected": "      5"
+ },
+ {
+  "value": "1234567",
+  "pic": "ZZZ,ZZZ",
+  "expected": "234,567"
+ },
+ {
+  "value": "25122026",
+  "pic": "99/99/9999",
+  "expected": "25/12/2026"
+ },
+ {
+  "value": "1012001",
+  "pic": "99/99/9999",
+  "expected": "01/01/2001"
+ },
+ {
+  "value": "123456",
+  "pic": "999B999",
+  "expected": "123 456"
+ },
+ {
+  "value": "123",
+  "pic": "9(3)0",
+  "expected": "1230"
+ },
+ {
+  "value": "1000.5",
+  "pic": "Z,ZZ9.99",
+  "expected": "1,000.50"
+ },
+ {
+  "value": "5",
+  "pic": "Z,ZZ9.99",
+  "expected": "    5.00"
+ },
+ {
+  "value": "12.34",
+  "pic": "ZZ9V99",
+  "expected": " 1234"
+ },
+ {
+  "value": "-12.5",
+  "pic": "9999.99-",
+  "expected": "0012.50-"
+ },
+ {
+  "value": "7",
+  "pic": "$$$9",
+  "expected": "  $7"
+ },
+ {
+  "value": "0",
+  "pic": "$$$9",
+  "expected": "  $0"
+ },
+ {
+  "value": "1.5",
+  "pic": "9(3).99",
+  "expected": "001.50"
+ },
+ {
+  "value": "-1234.5",
+  "pic": "-(5)9.99",
+  "expected": " -1234.50"
+ },
+ {
+  "value": "5",
+  "pic": "-(5)9.99",
+  "expected": "     5.00"
+ },
+ {
+  "value": "7",
+  "pic": "$(4)9",
+  "expected": "   $7"
+ },
+ {
+  "value": "1234",
+  "pic": "$(4)9",
+  "expected": "$1234"
+ }
+]

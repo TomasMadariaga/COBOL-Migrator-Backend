@@ -1,0 +1,431 @@
+[
+ {
+  "pic": "9(3)",
+  "init": "7",
+  "stmt": "compute",
+  "a": "1234",
+  "op": "+",
+  "b": "0",
+  "rounded": false,
+  "expected": {
+   "status": "ERROR",
+   "target": "007"
+  }
+ },
+ {
+  "pic": "9(3)",
+  "init": "7",
+  "stmt": "compute",
+  "a": "999.5",
+  "op": "+",
+  "b": "0",
+  "rounded": false,
+  "expected": {
+   "status": "OK",
+   "target": "999"
+  }
+ },
+ {
+  "pic": "9(3)",
+  "init": "7",
+  "stmt": "compute",
+  "a": "-5",
+  "op": "+",
+  "b": "0",
+  "rounded": false,
+  "expected": {
+   "status": "OK",
+   "target": "005"
+  }
+ },
+ {
+  "pic": "9(3)",
+  "init": "7",
+  "stmt": "compute",
+  "a": "999.5",
+  "op": "+",
+  "b": "0",
+  "rounded": true,
+  "expected": {
+   "status": "ERROR",
+   "target": "007"
+  }
+ },
+ {
+  "pic": "9(3)",
+  "init": "7",
+  "stmt": "compute",
+  "a": "999.4",
+  "op": "+",
+  "b": "0",
+  "rounded": true,
+  "expected": {
+   "status": "OK",
+   "target": "999"
+  }
+ },
+ {
+  "pic": "99V9",
+  "init": "1",
+  "stmt": "compute",
+  "a": "99.95",
+  "op": "+",
+  "b": "0",
+  "rounded": false,
+  "expected": {
+   "status": "OK",
+   "target": "99.9"
+  }
+ },
+ {
+  "pic": "99V9",
+  "init": "1",
+  "stmt": "compute",
+  "a": "99.95",
+  "op": "+",
+  "b": "0",
+  "rounded": true,
+  "expected": {
+   "status": "ERROR",
+   "target": "01.0"
+  }
+ },
+ {
+  "pic": "99V9",
+  "init": "1",
+  "stmt": "compute",
+  "a": "99.94",
+  "op": "+",
+  "b": "0",
+  "rounded": true,
+  "expected": {
+   "status": "OK",
+   "target": "99.9"
+  }
+ },
+ {
+  "pic": "S9(2)",
+  "init": "5",
+  "stmt": "compute",
+  "a": "-150",
+  "op": "+",
+  "b": "0",
+  "rounded": false,
+  "expected": {
+   "status": "ERROR",
+   "target": "+05"
+  }
+ },
+ {
+  "pic": "S9(2)",
+  "init": "5",
+  "stmt": "compute",
+  "a": "-99",
+  "op": "+",
+  "b": "0",
+  "rounded": false,
+  "expected": {
+   "status": "OK",
+   "target": "-99"
+  }
+ },
+ {
+  "pic": "S9(2)",
+  "init": "5",
+  "stmt": "compute",
+  "a": "99",
+  "op": "+",
+  "b": "0",
+  "rounded": false,
+  "expected": {
+   "status": "OK",
+   "target": "+99"
+  }
+ },
+ {
+  "pic": "S9(2)",
+  "init": "5",
+  "stmt": "compute",
+  "a": "100",
+  "op": "+",
+  "b": "0",
+  "rounded": false,
+  "expected": {
+   "status": "ERROR",
+   "target": "+05"
+  }
+ },
+ {
+  "pic": "9",
+  "init": "0",
+  "stmt": "compute",
+  "a": "10",
+  "op": "/",
+  "b": "0",
+  "rounded": false,
+  "expected": {
+   "status": "ERROR",
+   "target": "0"
+  }
+ },
+ {
+  "pic": "9",
+  "init": "3",
+  "stmt": "compute",
+  "a": "10",
+  "op": "/",
+  "b": "3",
+  "rounded": false,
+  "expected": {
+   "status": "OK",
+   "target": "3"
+  }
+ },
+ {
+  "pic": "9",
+  "init": "3",
+  "stmt": "compute",
+  "a": "10",
+  "op": "/",
+  "b": "3",
+  "rounded": true,
+  "expected": {
+   "status": "OK",
+   "target": "3"
+  }
+ },
+ {
+  "pic": "9",
+  "init": "3",
+  "stmt": "compute",
+  "a": "0",
+  "op": "/",
+  "b": "0",
+  "rounded": false,
+  "expected": {
+   "status": "ERROR",
+   "target": "3"
+  }
+ },
+ {
+  "pic": "9V99",
+  "init": "0",
+  "stmt": "compute",
+  "a": "2",
+  "op": "/",
+  "b": "3",
+  "rounded": true,
+  "expected": {
+   "status": "OK",
+   "target": "0.67"
+  }
+ },
+ {
+  "pic": "9V99",
+  "init": "0",
+  "stmt": "compute",
+  "a": "2",
+  "op": "/",
+  "b": "3",
+  "rounded": false,
+  "expected": {
+   "status": "OK",
+   "target": "0.66"
+  }
+ },
+ {
+  "pic": "9V9",
+  "init": "0",
+  "stmt": "compute",
+  "a": "99",
+  "op": "/",
+  "b": "3",
+  "rounded": false,
+  "expected": {
+   "status": "ERROR",
+   "target": "0.0"
+  }
+ },
+ {
+  "pic": "99",
+  "init": "0",
+  "stmt": "compute",
+  "a": "10",
+  "op": "*",
+  "b": "10",
+  "rounded": false,
+  "expected": {
+   "status": "ERROR",
+   "target": "00"
+  }
+ },
+ {
+  "pic": "99",
+  "init": "0",
+  "stmt": "compute",
+  "a": "9",
+  "op": "*",
+  "b": "11",
+  "rounded": false,
+  "expected": {
+   "status": "OK",
+   "target": "99"
+  }
+ },
+ {
+  "pic": "S99",
+  "init": "0",
+  "stmt": "compute",
+  "a": "-99",
+  "op": "*",
+  "b": "1",
+  "rounded": false,
+  "expected": {
+   "status": "OK",
+   "target": "-99"
+  }
+ },
+ {
+  "pic": "S99",
+  "init": "0",
+  "stmt": "compute",
+  "a": "-100",
+  "op": "*",
+  "b": "1",
+  "rounded": false,
+  "expected": {
+   "status": "ERROR",
+   "target": "+00"
+  }
+ },
+ {
+  "pic": "9(3)V99",
+  "init": "0",
+  "stmt": "compute",
+  "a": "999.99",
+  "op": "+",
+  "b": "0.01",
+  "rounded": false,
+  "expected": {
+   "status": "ERROR",
+   "target": "000.00"
+  }
+ },
+ {
+  "pic": "9(3)V99",
+  "init": "0",
+  "stmt": "compute",
+  "a": "999.99",
+  "op": "+",
+  "b": "0.004",
+  "rounded": false,
+  "expected": {
+   "status": "OK",
+   "target": "999.99"
+  }
+ },
+ {
+  "pic": "9(3)V99",
+  "init": "0",
+  "stmt": "compute",
+  "a": "999.99",
+  "op": "+",
+  "b": "0.005",
+  "rounded": true,
+  "expected": {
+   "status": "ERROR",
+   "target": "000.00"
+  }
+ },
+ {
+  "pic": "99",
+  "init": "95",
+  "stmt": "add",
+  "a": "7",
+  "op": "",
+  "b": "",
+  "rounded": false,
+  "expected": {
+   "status": "ERROR",
+   "target": "95"
+  }
+ },
+ {
+  "pic": "99",
+  "init": "90",
+  "stmt": "add",
+  "a": "7",
+  "op": "",
+  "b": "",
+  "rounded": false,
+  "expected": {
+   "status": "OK",
+   "target": "97"
+  }
+ },
+ {
+  "pic": "S99",
+  "init": "-90",
+  "stmt": "add",
+  "a": "-20",
+  "op": "",
+  "b": "",
+  "rounded": false,
+  "expected": {
+   "status": "ERROR",
+   "target": "-90"
+  }
+ },
+ {
+  "pic": "99",
+  "init": "5",
+  "stmt": "subtract",
+  "a": "10",
+  "op": "",
+  "b": "",
+  "rounded": false,
+  "expected": {
+   "status": "OK",
+   "target": "05"
+  }
+ },
+ {
+  "pic": "S99",
+  "init": "-90",
+  "stmt": "subtract",
+  "a": "20",
+  "op": "",
+  "b": "",
+  "rounded": false,
+  "expected": {
+   "status": "ERROR",
+   "target": "-90"
+  }
+ },
+ {
+  "pic": "S99",
+  "init": "90",
+  "stmt": "subtract",
+  "a": "-20",
+  "op": "",
+  "b": "",
+  "rounded": false,
+  "expected": {
+   "status": "ERROR",
+   "target": "+90"
+  }
+ },
+ {
+  "pic": "9(3)",
+  "init": "999",
+  "stmt": "add",
+  "a": "1",
+  "op": "",
+  "b": "",
+  "rounded": false,
+  "expected": {
+   "status": "ERROR",
+   "target": "999"
+  }
+ }
+]

@@ -14,8 +14,6 @@ const USAGE_WORDS = new Set([
 const FIGURATIVE = /^(ZERO|ZEROS|ZEROES|SPACE|SPACES|HIGH-VALUE|HIGH-VALUES|LOW-VALUE|LOW-VALUES|QUOTE|QUOTES)$/i;
 const NUMBER = /^[+-]?\d*\.?\d+$/;
 
-// Una "sentencia" de datos termina en un punto seguido de espacio/fin de línea.
-// Así soporta entradas en varias líneas y no confunde el punto de PIC 9.99 o VALUE 1.5.
 function splitSentences(text) {
   const out = [];
   let cur = "";
@@ -104,7 +102,6 @@ function parseEntry(sentence) {
   }
 
   if (entry.level === 88) {
-    // 88 NOMBRE VALUE[S] [IS|ARE] v1 v2 ...
     let j = i;
     while (j < tokens.length && /^(VALUES?|IS|ARE)$/i.test(tokens[j])) j++;
     while (j < tokens.length) {

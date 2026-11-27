@@ -24,7 +24,6 @@ app.get("/health", (req, res) => res.json({ ok: true }));
 
 app.use("/", translateRoutes);
 
-// Errores de multer / body-parser con su código HTTP correcto (antes caían en un 500 genérico)
 app.use((err, req, res, next) => {
   if (err && err.code === "LIMIT_FILE_SIZE") {
     return res.status(413).json({ error: `File too large (limit: ${cfg.maxFileBytes} bytes)` });
@@ -50,4 +49,5 @@ if (require.main === module) {
   server.timeout = cfg.serverTimeoutMs;
 }
 
-module.exports = { app };
+module.exports = app;
+module.exports.app = app;

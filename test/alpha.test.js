@@ -61,7 +61,7 @@ test("validador: comparar un campo alfanumerico con un literal de otra longitud 
   if (!(await validatePython("x = 1")).checked) return t.skip("sin Python");
   const alphaSpecs = { ESTADO: 10, TIPO: 1, TABLA: 3 };
   const bad = [
-    'if ws["ESTADO"] == "LIQUIDADO":\n    pass',                 // el caso real reportado
+    'if ws["ESTADO"] == "LIQUIDADO":\n    pass',
     'if ws["ESTADO"] != "LIQUIDADO":\n    pass',
     'if "LIQUIDADO" == ws["ESTADO"]:\n    pass',
     'if ws["TIPO"] in ("F", "TT"):\n    pass',
@@ -80,15 +80,15 @@ test("validador: las comparaciones correctas no generan problemas", async (t) =>
   const alphaSpecs = { ESTADO: 10, TIPO: 1 };
   const ok = [
     'if ws["ESTADO"] == cobol_alpha("LIQUIDADO", 10):\n    pass',
-    'if ws["ESTADO"] == "LIQUIDADO ":\n    pass',                   // ya rellenado: 10 caracteres
+    'if ws["ESTADO"] == "LIQUIDADO ":\n    pass',
     'if ws["ESTADO"].strip() == "LIQUIDADO":\n    pass',
-    'if ws["TIPO"] == "F":\n    pass',                              // campo de 1 caracter
+    'if ws["TIPO"] == "F":\n    pass',
     'if ws["TIPO"] in ("F", "T"):\n    pass',
-    'if ws["OTRO"] == "XYZ":\n    pass',                            // campo que no es alfanumerico conocido
+    'if ws["OTRO"] == "XYZ":\n    pass',
     'if ws["CONTADOR"] == 5:\n    pass',
   ];
   for (const code of ok) assert.deepStrictEqual((await validatePython(`i = 1\n${code}\n`, { alphaSpecs })).issues, [], code);
-  assert.deepStrictEqual((await validatePython('if ws["ESTADO"] == "LIQUIDADO":\n    pass\n', {})).issues, []); // sin especificaciones, no se comprueba
+  assert.deepStrictEqual((await validatePython('if ws["ESTADO"] == "LIQUIDADO":\n    pass\n', {})).issues, []);
 });
 
 test("REGRESION nivel 6: la comparacion sin rellenar se corrige sola y la salida es identica a GnuCOBOL", async (t) => {

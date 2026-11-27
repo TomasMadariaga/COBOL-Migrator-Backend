@@ -1,5 +1,3 @@
-// Compara el runtime de Python (cobol_store / cobol_display) con GnuCOBOL real.
-// Se omite automaticamente si no hay `cobc` o `python3` instalados.
 const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("fs");
@@ -12,26 +10,25 @@ const has = (cmd, args) => { try { return spawnSync(cmd, args, { stdio: "ignore"
 const COBC = has("cobc", ["--version"]);
 const PY = has("python3", ["--version"]) ? "python3" : null;
 
-// [a, op, b, PIC, rounded]
 const CASES = [
-  ["12345", null, null, "9(3)", false],        // desborde: se pierden los digitos altos
-  ["3.678", null, null, "99V99", false],       // truncado
-  ["3.675", null, null, "99V99", true],        // redondeo
-  ["-7", "/", "2", "S9(3)", false],            // truncado hacia cero
-  ["-7", "/", "2", "S9(3)", true],             // redondeo lejos de cero
+  ["12345", null, null, "9(3)", false],
+  ["3.678", null, null, "99V99", false],
+  ["3.675", null, null, "99V99", true],
+  ["-7", "/", "2", "S9(3)", false],
+  ["-7", "/", "2", "S9(3)", true],
   ["10", "/", "3", "9(3)V99", false],
-  ["-5", null, null, "9(3)", false],           // sin signo guarda el valor absoluto
+  ["-5", null, null, "9(3)", false],
   ["0.005", "*", "3", "9V99", false],
   ["2.5", "+", "2.5", "9V9", false],
-  ["-0.4", null, null, "S9", false],           // no debe quedar -0
+  ["-0.4", null, null, "S9", false],
   ["-0.5", null, null, "S9", true],
   ["999", "+", "1", "9(3)", false],
-  ["1", "/", "3", "V999", false],              // PIC sin parte entera
+  ["1", "/", "3", "V999", false],
   ["99.99", "*", "99.99", "9(3)V99", false],
   ["1234.56", null, null, "S9(7)V99", false],
   ["-1234.565", null, null, "S9(7)V99", true],
   ["100", "-", "250.75", "S9(5)V99", false],
-  ["0.1", "+", "0.2", "9V9", false],           // el clasico 0.1+0.2: con Decimal es exacto
+  ["0.1", "+", "0.2", "9V9", false],
 ];
 
 function picParams(pic) {
@@ -75,7 +72,6 @@ test("runtime Python == GnuCOBOL (truncado, redondeo, desborde, signo, DISPLAY)"
 });
 
 
-// ---- Caso real: el COBOL de ejemplo de la interfaz vs el Python que genero el modelo ----
 test("caso SUMA: la forma correcta imprime lo mismo que GnuCOBOL; la forma con el bug NO", { skip: !COBC || !PY }, () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "suma-"));
   fs.copyFileSync(path.join(__dirname, "fixtures", "suma.cbl"), path.join(dir, "suma.cbl"));
@@ -101,5 +97,5 @@ if __name__ == "__main__":
   assert.strictEqual(correct, expected);
 
   const buggy = run(body('    print("RESULT: ", end="")\n    cobol_display(ws["RESULT"], digits=3, decimals=0, signed=False)\n    print()'));
-  assert.notStrictEqual(buggy, expected); // el bug reportado: imprime "RESULT: " sin el numero
+  assert.notStrictEqual(buggy, expected);
 });

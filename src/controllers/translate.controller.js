@@ -35,8 +35,6 @@ const defaultDeps = {
   stripComments: stripPythonComments,
 };
 
-// Llama al modelo principal. Solo cae al fallback ante fallos temporales
-// (timeout, red, 429, 5xx) y siempre deja constancia en los warnings.
 async function generate(messages, deps, warnings) {
   try {
     return await deps.callPrimary(messages);
@@ -55,7 +53,6 @@ async function generate(messages, deps, warnings) {
   }
 }
 
-// Comprobaciones baratas del resultado (avisos, no bloqueos).
 function checkContract(code, warnings) {
   if (!/^ws\s*=\s*\{/m.test(code)) {
     warnings.push({ level: "warning", code: "NO_WS", message: "The output does not declare the ws dictionary." });
@@ -69,7 +66,6 @@ function checkContract(code, warnings) {
   }
 }
 
-// Instrucciones que el modelo dejó sin traducir a propósito: el programa se detendrá ahí.
 function checkUntranslated(code, warnings) {
   const found = [...code.matchAll(/raise\s+NotImplementedError\(\s*(["'])(.*?)\1\s*\)/g)].map((m) => m[2]);
   if (!found.length) return;
@@ -80,15 +76,11 @@ function checkUntranslated(code, warnings) {
   });
 }
 
-// Problemas que justifican un reintento: error de sintaxis o mal uso del runtime
-// (p. ej. llamar a cobol_display() y tirar el resultado).
 const blockingProblems = (v) =>
   !v.ok
     ? [`syntax error: ${v.error}`]
     : (v.issues || []).filter((i) => i.severity === "error").map((i) => `line ${i.line}: ${i.message}`);
 
-// Pide código al modelo, lo valida y, si hay problemas, hace un único reintento con el detalle.
-// Si el reintento no se puede ejecutar y el primer resultado tiene sintaxis válida, entrega ese con aviso.
 async function generateValidated({ messages, deps, warnings, check, label = "" }) {
   const prefix = label ? `${label}: ` : "";
   let result = await generate(messages, deps, warnings);
@@ -121,8 +113,6 @@ async function generateValidated({ messages, deps, warnings, check, label = "" }
       validation = retryValidation;
       warnings.push({ level: "info", code: "SYNTAX_RETRY", message: `${prefix}The first attempt had problems (syntax or misuse of the runtime helpers) and was regenerated.` });
     } catch (err) {
-      // Si el reintento no se pudo ejecutar (p. ej. no entra en el límite de tokens del proveedor)
-      // y el primer resultado tiene sintaxis válida, se entrega ese con los problemas avisados.
       if (err instanceof TranslationError || !validation.ok) throw err;
       warnings.push({ level: "warning", code: "RETRY_FAILED", message: `${prefix}The automatic correction could not run (${err.message}); the first attempt is delivered as is.` });
     }
@@ -130,7 +120,6 @@ async function generateValidated({ messages, deps, warnings, check, label = "" }
   return { code, result, validation };
 }
 
-// Lo que siga mal tras el reintento se entrega, pero avisado (agrupado por tipo).
 function issueWarnings(validation, warnings, label = "") {
   const prefix = label ? `${label}: ` : "";
   const byCode = new Map();
@@ -143,7 +132,6 @@ function issueWarnings(validation, warnings, label = "") {
   }
 }
 
-// Un solo aviso por código (en modo por partes el mismo aviso puede repetirse en varias partes).
 function mergeWarnings(list) {
   const merged = new Map();
   for (const w of list) {
@@ -160,7 +148,6 @@ function mergeWarnings(list) {
 function decideMode({ prompt, cobolCode, parsed, cfg }) {
   if (cfg.chunkMode === "never" || !parsed.program) return "single";
   const { procedure } = parsed.program;
-  // Con SECTIONs o sin párrafo de entrada no se divide: se usa una sola llamada (puede no entrar).
   if (!procedure.main || procedure.paragraphs.some((p) => p.isSection)) return "single";
   if (cfg.chunkMode === "always") return "chunked";
   return fitsSinglePass({ prompt, cobolCode, cfg }) ? "single" : "chunked";
@@ -187,8 +174,6 @@ async function translateSingle({ prompt, parsed, deps, warnings }) {
   return { code: `${PY_RUNTIME_HEADER}\n\n\n${code}\n`, model: result.model, warnings, meta };
 }
 
-// Programas que no entran en una llamada: el servidor genera ws y el punto de entrada, y el modelo
-// traduce solo grupos de párrafos, con el contexto de los campos que cada grupo usa.
 async function translateChunked({ filename, parsed, deps, warnings, cfg }) {
   const { program, numericFields = [], numericSpecs = {}, editSpecs = {}, alphaSpecs = {}, meta } = parsed;
   const { variables, procedure, risks } = program;
@@ -237,7 +222,6 @@ async function translateChunked({ filename, parsed, deps, warnings, cfg }) {
     return typeof deps.stripComments === "function" ? deps.stripComments(unit.code) : unit.code;
   };
 
-  // Si una parte no entra en el límite del proveedor, se divide en dos y se reintenta.
   const translateGroup = async (chunk) => {
     try {
       return [await translateOne(chunk)];
@@ -245,7 +229,7 @@ async function translateChunked({ filename, parsed, deps, warnings, cfg }) {
       if (err && err.truncated && chunk.paragraphs.length > 1) {
         console.warn(`✂️  La parte (${chunk.paragraphs.map((p) => p.cobolName).join(", ")}) no entra en una llamada: se divide en dos`);
         const [a, b] = splitChunk(chunk);
-        counter -= 1; // la parte que no entró no cuenta: se reemplaza por dos
+        counter -= 1;
         total += 1;
         return [...(await translateGroup(a)), ...(await translateGroup(b))];
       }

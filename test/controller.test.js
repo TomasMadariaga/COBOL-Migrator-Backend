@@ -114,7 +114,6 @@ test("nombre del archivo de salida", () => {
   assert.strictEqual(outputFilename('..\\..\\x"y.cob'), "x_y.py");
 });
 
-// ---- Caso real reportado: el modelo llamo a cobol_display() y descarto el resultado ----
 const { validatePython } = require("../src/validatePython");
 const suma = fs.readFileSync(path.join(__dirname, "fixtures", "suma.cbl"), "utf8");
 
@@ -158,7 +157,7 @@ test("si el problema persiste tras el reintento: se entrega pero con aviso", asy
     fallbackEnabled: () => false,
     validatePython,
   });
-  assert.strictEqual(calls, 2); // un solo reintento, no un bucle
+  assert.strictEqual(calls, 2);
   const w = r.warnings.find((x) => x.code === "DISCARDED_RESULT");
   assert.ok(w && /Line 6/.test(w.message), JSON.stringify(r.warnings));
 });

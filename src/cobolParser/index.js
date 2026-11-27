@@ -6,7 +6,6 @@ const { buildContext } = require("./buildContext");
 const { isEditPicSupported } = require("./parsePic");
 const { blankLiterals } = require("./normalize");
 
-// { NOMBRE: [digits, decimals, signed] } -- se omiten los nombres repetidos con PIC distintos
 function numericSpecs(variables) {
   const specs = {};
   const ambiguous = new Set();
@@ -19,7 +18,6 @@ function numericSpecs(variables) {
   return specs;
 }
 
-// { NOMBRE: longitud } de los campos alfanuméricos; se omiten los nombres repetidos con otra longitud o tipo
 function alphaSpecs(variables) {
   const specs = {};
   const ambiguous = new Set();

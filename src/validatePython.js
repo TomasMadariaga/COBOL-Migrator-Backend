@@ -1,7 +1,5 @@
 const { spawn } = require("child_process");
 
-// Lee de stdin: primera línea = JSON con los campos numéricos; el resto = el código.
-// Salida: "ERR line N: msg" (sintaxis) o "OK" + líneas "ISSUE severidad|linea|CODIGO|mensaje".
 const SCRIPT = `
 import ast, sys, json
 
@@ -158,7 +156,7 @@ for sev, line, code, msg in issues:
     print("ISSUE %s|%s|%s|%s" % (sev, line, code, msg))
 `;
 
-let resolvedCommand; // undefined = sin probar, null = no hay Python
+let resolvedCommand;
 
 function run(cmd, args, input, timeoutMs = 10_000) {
   return new Promise((resolve) => {
@@ -208,11 +206,6 @@ async function findPython() {
   return null;
 }
 
-// Comprueba sintaxis y mal uso de los helpers del runtime.
-//   { ok: false, error }                          -> error de sintaxis
-//   { ok: true, checked: true, issues: [...] }    -> sintaxis válida (issues puede traer problemas semánticos)
-//   { ok: true, checked: false, issues: [] }      -> no hay Python: no se pudo comprobar
-// numericFields: nombres Python de los campos numéricos (para detectar print() sin cobol_display).
 async function validatePython(code, { numericFields = [], numericSpecs = {}, editSpecs = {}, alphaSpecs = {}, sizeErrors = null, chunk = null } = {}) {
   const cmd = await findPython();
   if (!cmd) return { ok: true, checked: false, issues: [] };
@@ -233,7 +226,6 @@ async function validatePython(code, { numericFields = [], numericSpecs = {}, edi
   return { ok: true, checked: true, issues };
 }
 
-// Quita los comentarios con el tokenizador de Python (no toca strings ni docstrings).
 const STRIP_SCRIPT = `
 import sys, tokenize, io
 src = sys.stdin.buffer.read().decode("utf-8")

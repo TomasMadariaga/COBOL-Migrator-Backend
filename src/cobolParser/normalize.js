@@ -1,9 +1,3 @@
-// Convierte el fuente COBOL (formato fijo o libre) en líneas limpias:
-//  - sin área de secuencia (cols 1-6) ni área de identificación (cols 73+)
-//  - sin comentarios (indicador * o /, líneas de depuración D, y *> en línea)
-//  - con las líneas de continuación (indicador "-") unidas a la anterior
-// Después de esto el resto del parser ya no depende de columnas.
-
 const FIXED_LINE = /^[\d ]{6}[ *\/\-Dd]/;
 
 function hasOpenLiteral(text) {
@@ -82,8 +76,6 @@ function normalizeSource(code) {
   return { format, lines: out, text: out.join("\n") };
 }
 
-// Reemplaza el contenido de los literales por "_" para poder buscar palabras
-// clave sin falsos positivos (p. ej. DISPLAY "GO TO MENU").
 function blankLiterals(text) {
   return text.replace(/"(?:[^"]|"")*"|'(?:[^']|'')*'/g, (m) => m[0] + "_".repeat(Math.max(m.length - 2, 0)) + m[0]);
 }

@@ -1,8 +1,5 @@
-// Traducción por partes: cómo se agrupan los párrafos y cómo se genera `ws` sin pedírselo al modelo.
-
 const estimateTokens = (text) => Math.ceil(String(text).length / 3);
 
-// Relación Python/COBOL en caracteres medida con el nivel 6 (estimación, con margen en el uso).
 const OUTPUT_RATIO = 1.29;
 
 function paragraphText(p) {
@@ -14,7 +11,6 @@ function makeChunk(paragraphs) {
   return { paragraphs, text, tokens: estimateTokens(text) };
 }
 
-// Agrupa párrafos consecutivos hasta ~targetTokens de COBOL por parte. Un párrafo enorme queda solo.
 function planChunks(paragraphs, targetTokens) {
   const chunks = [];
   let current = [];
@@ -38,7 +34,6 @@ function splitChunk(chunk) {
   return [makeChunk(chunk.paragraphs.slice(0, mid)), makeChunk(chunk.paragraphs.slice(mid))];
 }
 
-// ¿Entra el programa en una sola llamada? Para Groq cuenta entrada + salida contra el límite por minuto.
 function fitsSinglePass({ prompt, cobolCode, cfg }) {
   const inTok = estimateTokens(prompt);
   const outTok = Math.ceil((cobolCode.length * OUTPUT_RATIO) / 3);
@@ -46,7 +41,6 @@ function fitsSinglePass({ prompt, cobolCode, cfg }) {
   return outTok * 1.2 <= cfg.maxOutputTokens;
 }
 
-// `ws = {...}` generado desde la estructura de datos analizada (el modelo no lo escribe).
 function renderWs(roots) {
   const pad = (n) => "    ".repeat(n);
 

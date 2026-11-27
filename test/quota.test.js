@@ -1,4 +1,3 @@
-// Variables ANTES de cargar los modulos: Groq como principal, sin respaldo, sin margen de espera.
 process.env.PRIMARY_PROVIDER = "groq";
 process.env.GROQ_API_KEY = "gsk_test";
 process.env.OPENROUTER_API_KEY = "";
@@ -15,7 +14,6 @@ const { validatePython } = require("../src/validatePython");
 
 const nivel2 = fs.readFileSync(path.join(__dirname, "programs", "nivel2_descuentos.cbl"), "utf8");
 
-// Lo que genero el modelo en el nivel 4: el patron de ON SIZE ERROR en una sentencia que no lo tiene.
 const BUGGY = `ws = {"CONTADOR": cobol_store(Decimal("95"), digits=2, decimals=0, signed=False)}
 
 def MAIN_PROGRAM():
@@ -73,7 +71,7 @@ test("429 por tokens por minuto: espera lo indicado y reintenta hasta que funcio
   const r = await callGroq("hola");
   assert.strictEqual(r.content, "x = 1");
   assert.strictEqual(calls.length, 3);
-  assert.deepStrictEqual(calls[0], calls[2]); // se reenvia exactamente el mismo pedido
+  assert.deepStrictEqual(calls[0], calls[2]);
 });
 
 test("429 que no se resuelve: tras 2 reintentos falla como error temporal", async () => {
@@ -116,11 +114,11 @@ test("CASO NIVEL 4: si el reintento falla por un error temporal, se entrega el p
 test("MEJORA: con el mismo caso, el reintento espera el limite por minuto y la correccion se completa", async (t) => {
   if (!(await validatePython("x = 1")).checked) return t.skip("sin Python");
   const calls = stubFetch([
-    ok(BUGGY),                                                       // 1ª llamada: patron mal aplicado
-    limit("Limit 8000, Used 5945, Requested 7700. Please try again in 0.02s.", { "retry-after": "0" }), // el reintento choca con el limite
-    ok(FIXED),                                                       // tras esperar, el reintento funciona
+    ok(BUGGY),
+    limit("Limit 8000, Used 5945, Requested 7700. Please try again in 0.02s.", { "retry-after": "0" }),
+    ok(FIXED),
   ]);
-  const r = await translateCOBOL(nivel2, "nivel2.cbl"); // dependencias reales: Groq como principal
+  const r = await translateCOBOL(nivel2, "nivel2.cbl");
   const codes = r.warnings.map((w) => w.code);
   assert.strictEqual(calls.length, 3);
   assert.ok(!codes.includes("RETRY_FAILED") && !codes.includes("UNNEEDED_SIZE_ERROR"), codes.join(","));

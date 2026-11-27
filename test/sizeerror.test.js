@@ -26,7 +26,6 @@ function picParams(pic) {
 const cases = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "sizeerror_cases.json"), "utf8"))
   .map((c) => ({ ...c, ...picParams(c.pic) }));
 
-// Aplica EXACTAMENTE el patrón que el prompt le pide al modelo para ON SIZE ERROR.
 const SCRIPT = `${PY_RUNTIME_HEADER}
 import json, sys
 results = []

@@ -32,7 +32,6 @@ async function withEnv(vars, fn) {
   }
 }
 
-// ---- "modelo" de prueba: traduce a mano los parrafos del programa grande y los del nivel 6 ----
 function extractFunctions(src) {
   const map = {};
   for (const part of src.split(/^(?=def \w+\()/m)) {
@@ -77,8 +76,6 @@ const deps = (callPrimary) => ({
   validatePython,
   stripComments: stripPythonComments,
 });
-// El código va a un archivo: en Windows la línea de comandos tiene un límite y el programa grande lo supera
-// (si el proceso no puede lanzarse, Node devuelve stdout/stderr como undefined).
 const runPy = async (code) => {
   const file = path.join(os.tmpdir(), `chunked-${process.pid}-${Math.random().toString(36).slice(2)}.py`);
   fs.writeFileSync(file, code, "utf8");
@@ -92,15 +89,14 @@ const runPy = async (code) => {
 };
 const havePython = async () => (await validatePython("x = 1")).checked;
 
-// ======================= planificacion y ws =======================
 
 test("planChunks: agrupa parrafos consecutivos hasta el tamaño objetivo y deja solo al parrafo enorme", () => {
   const paragraphs = buildCobolContext(big).program.procedure.paragraphs;
   const chunks = planChunks(paragraphs, 1200);
   assert.strictEqual(chunks.reduce((n, c) => n + c.paragraphs.length, 0), 41);
   assert.ok(chunks.every((c) => c.tokens <= 1200 || c.paragraphs.length === 1));
-  assert.deepStrictEqual(chunks.flatMap((c) => c.paragraphs.map((p) => p.cobolName)), paragraphs.map((p) => p.cobolName)); // mismo orden
-  const solo = planChunks(paragraphs, 1); // tamaño imposible: un parrafo por parte
+  assert.deepStrictEqual(chunks.flatMap((c) => c.paragraphs.map((p) => p.cobolName)), paragraphs.map((p) => p.cobolName));
+  const solo = planChunks(paragraphs, 1);
   assert.strictEqual(solo.length, 41);
   const [a, b] = splitChunk(chunks[0]);
   assert.strictEqual(a.paragraphs.length + b.paragraphs.length, chunks[0].paragraphs.length);
@@ -137,7 +133,6 @@ print(a == ws, sorted(a.keys()) == sorted(ws.keys()))`;
   assert.strictEqual(r.stdout.trim(), "True True");
 });
 
-// ======================= contexto y prompt por partes =======================
 
 test("contexto por partes: solo los campos que usan los parrafos de la parte (con sus padres)", () => {
   const { program } = buildCobolContext(nivel5);
@@ -170,8 +165,6 @@ test("prompt por partes: reglas numericas, funciones a escribir y prohibicion de
   assert.match(prompt, /COBOL paragraphs of this part:\nA\.\n {4}STOP RUN\.\n\nPython:$/);
 });
 
-// ======================= validador de partes =======================
-
 test("validador de partes: solo funciones de la lista; ws, entrada o funciones ajenas son error", async (t) => {
   if (!(await havePython())) return t.skip("sin Python");
   const chunk = ["A", "B"];
@@ -181,10 +174,8 @@ test("validador de partes: solo funciones de la lista; ws, entrada o funciones a
   const r = await validatePython(bad, { chunk });
   assert.deepStrictEqual(r.issues.map((i) => [i.code, i.line]), [["CHUNK_TOPLEVEL", 1], ["CHUNK_EXTRA", 4], ["CHUNK_TOPLEVEL", 6], ["CHUNK_TOPLEVEL", 7], ["CHUNK_MISSING", 1]]);
   assert.match(r.issues.at(-1).message, /"B" is missing/);
-  assert.deepStrictEqual((await validatePython("x = 1\n", {})).issues, []); // sin `chunk` no se comprueba
+  assert.deepStrictEqual((await validatePython("x = 1\n", {})).issues, []);
 });
-
-// ======================= traduccion por partes de punta a punta =======================
 
 test("PARTES nivel 6 (forzado): un parrafo por parte, ws generado por el servidor y salida identica a GnuCOBOL", async (t) => {
   if (!(await havePython())) return t.skip("sin Python");
@@ -195,10 +186,10 @@ test("PARTES nivel 6 (forzado): un parrafo por parte, ws generado por el servido
       prompts.push(prompt);
       return { content: functionNamesOf(prompt).map((n) => FUNCS6[n]).join("\n\n\n"), model: "fake" };
     })));
-  assert.strictEqual(prompts.length, 4); // MAIN-PARA, PROCESAR-PERIODO, MOSTRAR-LINEA, CIERRE
+  assert.strictEqual(prompts.length, 4);
   assert.ok(prompts.every((p) => /PART \d of 4/.test(p)));
   assert.ok(r.code.startsWith(PY_RUNTIME_HEADER));
-  assert.match(r.code, /\nws = \{\n {4}"PRESTAMO": \{/);          // lo escribio el servidor
+  assert.match(r.code, /\nws = \{\n {4}"PRESTAMO": \{/);
   assert.match(r.code, /if __name__ == "__main__":\n {4}MAIN_PARA\(\)\n$/);
   assert.ok(r.warnings.some((w) => w.code === "CHUNKED" && w.level === "info"));
   assert.strictEqual(r.meta.chunks, 4);
@@ -217,7 +208,6 @@ test("PARTES programa grande (modo automatico con Groq): 430 lineas, salida iden
     })));
   assert.strictEqual(prompts.length, 3);
   assert.strictEqual(r.meta.chunks, 3);
-  // cada llamada lleva solo parte de la estructura de datos (no los 61 campos)
   assert.ok(prompts.every((p) => (p.match(/→ ws\["CAMPO\d+"\]/g) || []).length < 61));
   const run = await runPy(r.code);
   assert.strictEqual(run.stderr, "");
@@ -261,7 +251,7 @@ test("parte que no entra en el limite del proveedor: se divide en dos hasta que 
     })));
   assert.ok(splits >= 3 && calls > splits);
   const [, lastIndex, lastTotal] = /PART (\d+) of (\d+)/.exec(prompts.at(-1));
-  assert.strictEqual(lastIndex, lastTotal); // la numeración queda coherente tras las divisiones
+  assert.strictEqual(lastIndex, lastTotal);
   assert.strictEqual(norm((await runPy(r.code)).stdout), norm(EXPECTED_BIG));
 });
 
@@ -281,7 +271,6 @@ test("parte mal formada: se reintenta con el detalle y el aviso lleva el nombre 
       seen.push(messages);
       const names = functionNamesOf(promptOf(messages));
       const good = names.map((n) => FUNCS6[n]).join("\n\n\n");
-      // la primera vez que se pide CIERRE, el modelo redeclara ws y escribe un main (lo que no debe)
       if (names[0] === "CIERRE" && messages.length === 1) return { content: `ws = {}\n${good}\nif __name__ == "__main__":\n    CIERRE()`, model: "fake" };
       return { content: good, model: "fake" };
     })));

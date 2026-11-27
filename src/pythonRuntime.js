@@ -1,8 +1,3 @@
-// Cabecera fija que se antepone a todo el Python generado.
-//
-// La aritmética de COBOL (decimales de precisión fija, truncamiento, redondeo,
-// desborde de PIC) vive aquí, escrita una sola vez y probada contra GnuCOBOL,
-// en lugar de pedirle al modelo que la reinvente en cada traducción.
 const PY_RUNTIME_HEADER = `from decimal import Decimal, ROUND_DOWN, ROUND_HALF_UP, getcontext
 
 getcontext().prec = 64
@@ -187,7 +182,6 @@ def cobol_edit(value, pic):
         suffix = "-" if negative else " "
     return prefix + "".join(out) + suffix`;
 
-// Nombres que el modelo puede usar sin importarlos ni redefinirlos.
 const RUNTIME_NAMES = ["Decimal", "ROUND_DOWN", "ROUND_HALF_UP", "cobol_store", "cobol_alpha", "cobol_display", "cobol_edit", "cobol_fits"];
 
 module.exports = { PY_RUNTIME_HEADER, RUNTIME_NAMES };

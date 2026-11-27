@@ -6,9 +6,9 @@ class ProviderError extends Error {
     super(message);
     this.name = "ProviderError";
     this.status = status;
-    this.transient = transient; // fallo temporal: tiene sentido probar otro proveedor
-    this.truncated = truncated; // la respuesta se cortó por max_tokens
-    this.retryAfterMs = retryAfterMs; // en un 429: cuánto pide esperar el proveedor
+    this.transient = transient;
+    this.truncated = truncated;
+    this.retryAfterMs = retryAfterMs;
   }
 }
 
@@ -58,8 +58,6 @@ async function attemptChatCompletion({ name, url, apiKey, model, input, maxToken
     const choice = data.choices?.[0];
     const content = choice?.message?.content;
 
-    // Primero "cortado por longitud": con modelos que razonan, el límite se puede agotar
-    // pensando y la respuesta llega vacía con finish_reason "length".
     if (choice?.finish_reason === "length") {
       throw new ProviderError(
         `${name}: the translation was cut off at ${maxTokens ?? cfg.maxOutputTokens} tokens (program too large for a single pass)`,
@@ -77,7 +75,6 @@ async function attemptChatCompletion({ name, url, apiKey, model, input, maxToken
   }
 }
 
-// Tiempo de espera que pide el proveedor: header Retry-After (segundos) o "try again in 1m30.5s" en el mensaje.
 function parseRetryAfterMs(headers, message) {
   const header = headers && typeof headers.get === "function" ? headers.get("retry-after") : null;
   if (header !== null && header !== "" && Number.isFinite(Number(header))) return Math.ceil(Number(header) * 1000);
@@ -92,8 +89,6 @@ function parseRetryAfterMs(headers, message) {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// Con el plan gratuito de Groq (8000 tokens por minuto), un pedido pegado al anterior suele chocar con el límite
-// aunque el servicio esté bien. Se espera lo que indica el proveedor y se reintenta (con tope).
 async function callChatCompletion(args) {
   const cfg = getConfig();
   for (let attempt = 0; ; attempt++) {
@@ -109,7 +104,6 @@ async function callChatCompletion(args) {
   }
 }
 
-// `input` puede ser un string (prompt) o un arreglo de mensajes (para reintentos).
 function callOpenRouter(input) {
   const cfg = getConfig();
   return callChatCompletion({
@@ -121,7 +115,6 @@ function callOpenRouter(input) {
   });
 }
 
-// Estimación conservadora: el código y el texto en español rinden ~3 caracteres por token.
 function estimateTokens(input) {
   return Math.ceil(toMessages(input).reduce((n, m) => n + String(m.content).length, 0) / 3);
 }
@@ -129,8 +122,6 @@ function estimateTokens(input) {
 function callGroq(input) {
   const cfg = getConfig();
 
-  // Groq descuenta del límite por minuto la ENTRADA más la SALIDA MÁXIMA pedida.
-  // Con 8000 tokens por minuto, pedir 8192 de salida haría fallar todas las llamadas.
   const room = cfg.groqTpmLimit - estimateTokens(input) - 300;
   const maxTokens = Math.min(cfg.maxOutputTokens, room);
   if (maxTokens < 1000) {

@@ -18,7 +18,6 @@ function extractSections(cobolCode) {
     return { workingStorage: "", procedureDivision: "", normalized: text, format, flags };
   }
 
-  // WORKING-STORAGE: desde su encabezado hasta la siguiente sección o la PROCEDURE DIVISION
   let workingStorage = "";
   const wsMatch = /\bWORKING-STORAGE\s+SECTION\s*\./i.exec(text);
   if (wsMatch && wsMatch.index < procMatch.index) {
@@ -28,7 +27,6 @@ function extractSections(cobolCode) {
     workingStorage = (end === -1 ? rest : rest.slice(0, end)).trim();
   }
 
-  // PROCEDURE DIVISION: sin el encabezado (que puede traer USING/RETURNING) y hasta END PROGRAM
   let procedure = text.slice(procMatch.index);
   const endProgram = /\bEND\s+PROGRAM\b/i.exec(procedure);
   if (endProgram) procedure = procedure.slice(0, endProgram.index);

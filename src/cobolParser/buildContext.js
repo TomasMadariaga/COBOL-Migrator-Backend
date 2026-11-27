@@ -25,8 +25,6 @@ function describe(node) {
 
 const FIGURATIVE = /^(SPACES?|ZEROS?|ZEROES|HIGH-VALUES?|LOW-VALUES?|QUOTES?)$/;
 
-// Texto del nivel 88 para el modelo. En campos alfanuméricos el valor se muestra ya rellenado
-// (el campo vive en ws con espacios al final y comparar contra el literal pelado da siempre falso).
 function conditionText(node, c) {
   if (node.kind === "alpha" && node.length) {
     const values = c.values.map((v) => {
@@ -63,7 +61,6 @@ function renderTree(nodes, basePath, depth, lines) {
   }
 }
 
-// Líneas "PERFORM REFERENCES" de `chunk` (los rangos THRU se resuelven con el orden de `all`).
 function performRefs(chunk, all) {
   const names = all.map((p) => p.cobolName.toUpperCase());
   const refs = [];
@@ -145,9 +142,6 @@ function buildContext({ variables = [], moves = [], paragraphs = [], main = null
   return lines.join("\n");
 }
 
-// ---- Contexto para traducir por partes: solo lo que usan los párrafos de la parte ----
-
-// Nodos de WORKING-STORAGE que menciona el texto, con sus ancestros y (si son grupos) sus descendientes.
 function referencedNodes(roots, text) {
   const tokens = new Set((blankLiterals(text).toUpperCase().match(/[A-Z0-9][A-Z0-9-]*/g) || []));
   const keep = new Set();

@@ -16,7 +16,7 @@ test("parsePic: numericos, alfanumericos y editados", () => {
     (({ kind, digits, decimals, signed }) => ({ kind, digits, decimals, signed }))(parsePic("S9(7)V99")),
     { kind: "numeric", digits: 9, decimals: 2, signed: true },
   );
-  assert.strictEqual(parsePic("9(5).").digits, 5); // el punto final ya no se pega al PIC
+  assert.strictEqual(parsePic("9(5).").digits, 5);
   assert.strictEqual(parsePic("9(5).").decimals, 0);
   assert.strictEqual(parsePic("X(10)").length, 10);
   assert.strictEqual(parsePic("ZZ9.99").kind, "edited");
@@ -41,7 +41,7 @@ test("WORKING-STORAGE: valores con espacios, negativos y varias lineas", () => {
   const by = Object.fromEntries(vars.map((v) => [v.cobolName, v]));
   assert.strictEqual(by["GREETING"].defaultValue, '"HELLO WORLD "');
   assert.strictEqual(by["ADJUSTMENT"].defaultValue, 'Decimal("-5.25")');
-  assert.strictEqual(by["EMP-HOURS"].defaultValue, 'Decimal("0")'); // VALUE ZERO en la linea siguiente
+  assert.strictEqual(by["EMP-HOURS"].defaultValue, 'Decimal("0")');
   assert.strictEqual(by["EMP-HOURS"].digits, 4);
   assert.strictEqual(by["RATE-ENTRY"].occurs, 5);
 });
@@ -61,7 +61,7 @@ test("PROCEDURE: GOBACK/EXIT no son parrafos y los PERFORM THRU se resuelven", (
   assert.deepStrictEqual(p.paragraphs.map((x) => x.cobolName), ["MAIN-PARA", "INIT-PARA", "CALC-PARA", "REPORT-PARA"]);
   const main = p.paragraphs[0];
   assert.strictEqual(main.performs[1].thru, "REPORT-PARA");
-  assert.ok(main.hasLoop); // VARYING y PERFORM n TIMES
+  assert.ok(main.hasLoop);
 });
 
 test("MOVE se detecta con cualquier nombre (no solo WS-)", () => {

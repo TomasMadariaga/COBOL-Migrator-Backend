@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 const fs = require("fs");
 const path = require("path");
 const { spawnSync } = require("child_process");
@@ -40,7 +39,6 @@ function parseArgs(argv) {
   return opts;
 }
 
-// Sin --out cada corrida va a su propia subcarpeta con fecha (verify-output/2026-11-15_143005).
 function resolveOutDir(opts, now = new Date()) {
   if (opts.outGiven) return opts.out;
   const pad = (n) => String(n).padStart(2, "0");
@@ -87,7 +85,6 @@ async function translateWithRetry(translate, cobol, filename, { attempts = 4, wa
   }
 }
 
-// Python 3.13+ colorea los errores si ve FORCE_COLOR (node --test lo define): se quitan los códigos ANSI.
 const stripAnsi = (text) => String(text || "").replace(/\x1b\[[0-9;]*[A-Za-z]/g, "");
 const lastLine = (text) => stripAnsi(text).trim().split("\n").filter(Boolean).pop() || "";
 

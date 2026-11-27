@@ -1,8 +1,3 @@
-// Interpreta una cláusula PIC.
-//   numeric : S9(7)V99  -> { kind, digits (total), decimals, signed }
-//   alpha   : X(10), A(5), mezcla de 9/X
-//   edited  : ZZ9.99, $9,999, -9(5), etc. (campos de edición: se marcan como riesgo)
-//   group   : sin PIC
 function expandPic(pic) {
   return pic.replace(/(.)\((\d+)\)/g, (_, ch, n) => ch.repeat(Number(n)));
 }
@@ -27,7 +22,6 @@ function parsePic(picRaw) {
   return { kind: "edited", length: expanded.replace(/[VS]/g, "").length, pic: expanded };
 }
 
-// Debe coincidir con los PIC que cobol_edit (runtime Python) acepta; si no, cobol_edit lanza NotImplementedError.
 function isEditPicSupported(pic) {
   let body = expandPic(String(pic).toUpperCase());
   let trailer = "";

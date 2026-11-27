@@ -45,14 +45,13 @@ test("cleanPythonCode: bloque sin cerrar (respuesta cortada)", () => {
 
 test("validatePython: detecta errores de sintaxis", async () => {
   const good = await validatePython("x = 1\n");
-  if (!good.checked) return; // sin Python en la maquina
+  if (!good.checked) return;
   assert.strictEqual(good.ok, true);
   const bad = await validatePython("def f(:\n  pass");
   assert.strictEqual(bad.ok, false);
   assert.match(bad.error, /line 1/);
 });
 
-// ---- Comprobaciones semánticas del runtime (caso real: DISPLAY que descartaba el valor) ----
 const needsPython = async (t) => (await validatePython("x = 1")).checked ? false : "sin Python";
 
 test("validatePython: cobol_display() usado como sentencia se marca como error", async (t) => {

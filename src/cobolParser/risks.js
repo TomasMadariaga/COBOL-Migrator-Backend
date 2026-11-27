@@ -1,7 +1,6 @@
 const { blankLiterals } = require("./normalize");
 const { isEditPicSupported } = require("./parsePic");
 
-// \b no sirve en COBOL porque "-" es parte de los nombres (WS-STRING no es STRING).
 const kw = (words) => new RegExp(`(?<![\\w-])(?:${words})(?![\\w-])`, "gi");
 const count = (re, text) => (text.match(re) || []).length;
 

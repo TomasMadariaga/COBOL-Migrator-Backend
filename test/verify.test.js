@@ -55,7 +55,7 @@ test("runVerification: PASS, FAIL con diferencia, ERROR de proveedor y reintento
   const by = Object.fromEntries(results.map((r) => [r.name, r]));
 
   assert.strictEqual(by.nivel6_prestamo.status, "PASS");
-  assert.deepStrictEqual(by.nivel6_prestamo.warnings, ["EDITED_PIC"]); // los 'info' no se cuentan
+  assert.deepStrictEqual(by.nivel6_prestamo.warnings, ["EDITED_PIC"]);
   assert.strictEqual(by.nivel0_suma.status, "FAIL");
   assert.deepStrictEqual(by.nivel0_suma.diffs[0], { line: 1, expected: "RESULT: 030", actual: "RESULT: " });
   assert.strictEqual(by.nivel8_rota.status, "ERROR");
@@ -106,7 +106,6 @@ test("runVerification: el motivo del error sale limpio aunque Python escriba su 
   fs.mkdirSync(path.join(dir, "esperado"));
   fs.copyFileSync(fx("suma.cbl"), path.join(dir, "nivel1_suma.cbl"));
   fs.writeFileSync(path.join(dir, "esperado", "nivel1.txt"), "RESULT: 030\n");
-  // Simula la salida coloreada de Python 3.13+ escribiendo los codigos ANSI a mano (sirve con cualquier version).
   const code = 'import sys\nprint("RESULT: 030")\nsys.stderr.write("\\x1b[1;35mNotImplementedError\\x1b[0m: \\x1b[35mMOVE to edited PIC fields (X)\\x1b[0m\\n")\nsys.exit(1)';
   const [r] = await runVerification({ dir, python, outDir: path.join(dir, "out"), log: () => {}, translate: async () => ({ code, model: "m", warnings: [] }) });
   assert.strictEqual(r.status, "FAIL");

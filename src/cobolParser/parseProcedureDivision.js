@@ -16,8 +16,6 @@ function bodyTokens(body) {
     .map((t) => t.replace(/[.,;]+$/, ""));
 }
 
-// Divide el procedimiento en párrafos/secciones. Un encabezado es una sola palabra
-// seguida de punto, en el área A (o con la sangría mínima del procedimiento).
 function splitParagraphs(procText, format) {
   const lines = procText.split("\n");
   const indents = lines.filter((l) => l.trim()).map((l) => l.match(/^\s*/)[0].length);
@@ -108,7 +106,7 @@ function analyzeParagraph(p, paragraphSet, variableByName) {
         if (loop) hasLoop = true;
         performs.push({ cobolName: target, pythonName: paragraphToPython(target), thru, loop });
       } else if (["UNTIL", "VARYING", "WITH", "FOREVER", "TEST"].includes(tUp) || /^\d+$/.test(target) || upper[k + 2] === "TIMES") {
-        hasLoop = true; // PERFORM en línea (cuerpo hasta END-PERFORM)
+        hasLoop = true;
       } else {
         unresolved.push(target);
       }
@@ -142,7 +140,6 @@ function parseProcedureDivision(procText, { variables = [], format = "fixed" } =
     goTos.push(...info.goTos);
   }
 
-  // Miembros de cada SECTION (los párrafos que la siguen hasta la próxima sección)
   for (const s of paragraphs.filter((p) => p.isSection)) {
     s.members = paragraphs.filter((p) => !p.isSection && p.section === s.cobolName).map((p) => p.cobolName);
   }

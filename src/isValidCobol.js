@@ -12,8 +12,6 @@ const STRUCTURE = [
   /(?<![\w-])PROCEDURE\s+DIVISION(?![\w-])/i,
 ];
 
-// Para fragmentos sin cabeceras: verbos COBOL en MAYÚSCULAS y como palabra completa
-// (así "if you read and add" en un texto en inglés no cuenta).
 const VERBS = [
   "DISPLAY", "ACCEPT", "MOVE", "COMPUTE", "ADD", "SUBTRACT", "MULTIPLY", "DIVIDE", "IF", "ELSE",
   "PERFORM", "EVALUATE", "STOP\\s+RUN", "GOBACK", "INITIALIZE", "OPEN", "CLOSE", "READ", "WRITE",

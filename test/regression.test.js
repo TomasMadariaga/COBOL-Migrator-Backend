@@ -13,7 +13,6 @@ const program = (name) => fs.readFileSync(path.join(__dirname, "programs", name)
 const nivel2 = program("nivel2_descuentos.cbl");
 const nivel6 = program("nivel6_prestamo.cbl");
 
-// Lo que generó el modelo para "ADD 10 TO CONTADOR" (sin ON SIZE ERROR): dejaba el campo en 95 en vez de 05.
 const BUGGY = `ws = {"CONTADOR": cobol_store(Decimal("95"), digits=2, decimals=0, signed=False)}
 
 def MAIN_PROGRAM():
@@ -40,9 +39,9 @@ if __name__ == "__main__":
 
 test("parser: cuenta las clausulas ON SIZE ERROR del COBOL", () => {
   assert.strictEqual(buildCobolContext(nivel2).sizeErrorClauses, 0);
-  assert.strictEqual(buildCobolContext(nivel6).sizeErrorClauses, 2); // ON SIZE ERROR + NOT ON SIZE ERROR
+  assert.strictEqual(buildCobolContext(nivel6).sizeErrorClauses, 2);
   const literal = nivel2.replace('"CLIENTE:   ["', '"ON SIZE ERROR"');
-  assert.strictEqual(buildCobolContext(literal).sizeErrorClauses, 0); // un literal no cuenta
+  assert.strictEqual(buildCobolContext(literal).sizeErrorClauses, 0);
 });
 
 test("prompt: el caso normal (sin ON SIZE ERROR) va ANTES que el patron de cobol_fits", () => {
@@ -86,7 +85,7 @@ test("comentarios: se quitan los del modelo pero no los '#' de los strings ni lo
   const code = '"""docstring # intacto"""\n# comentario de linea\nx = "a # no es comentario"  # comentario en linea\ny = 1\n    # sangrado\nprint(x, y)';
   const out = await stripPythonComments(code);
   assert.strictEqual(out, '"""docstring # intacto"""\nx = "a # no es comentario"\ny = 1\nprint(x, y)');
-  assert.strictEqual(await stripPythonComments("def f(:\n  # roto"), "def f(:\n  # roto"); // si no se puede tokenizar, queda igual
+  assert.strictEqual(await stripPythonComments("def f(:\n  # roto"), "def f(:\n  # roto");
 });
 
 test("comentarios: la cabecera del runtime no se toca y el resultado final no trae comentarios del modelo", async (t) => {

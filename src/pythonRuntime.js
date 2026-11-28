@@ -1,10 +1,14 @@
+// Cabecera fija que se antepone a todo el Python generado.
+//
+// La aritmética de COBOL (decimales de precisión fija, truncamiento, redondeo,
+// desborde de PIC) vive aquí, escrita una sola vez y probada contra GnuCOBOL,
+// en lugar de pedirle al modelo que la reinvente en cada traducción.
 const PY_RUNTIME_HEADER = `from decimal import Decimal, ROUND_DOWN, ROUND_HALF_UP, getcontext
 
 getcontext().prec = 64
 
 
 def cobol_store(value, digits, decimals=0, signed=False, rounded=False):
-    """Guarda un valor en un campo numerico PIC como lo hace COBOL."""
     if isinstance(value, float):
         value = Decimal(repr(value))
     elif not isinstance(value, Decimal):
@@ -31,12 +35,10 @@ def cobol_fits(value, digits, decimals=0, signed=False, rounded=False):
 
 
 def cobol_alpha(value, length):
-    """Campo alfanumerico: longitud fija, relleno con espacios."""
     return str(value)[:length].ljust(length)
 
 
 def cobol_display(value, digits, decimals=0, signed=False):
-    """Formato de DISPLAY de un campo numerico (comportamiento de GnuCOBOL)."""
     value = cobol_store(value, digits, decimals, signed)
     int_digits = digits - decimals
     text = format(abs(value).quantize(Decimal(1).scaleb(-decimals)), "f")
@@ -182,6 +184,7 @@ def cobol_edit(value, pic):
         suffix = "-" if negative else " "
     return prefix + "".join(out) + suffix`;
 
+// Nombres que el modelo puede usar sin importarlos ni redefinirlos.
 const RUNTIME_NAMES = ["Decimal", "ROUND_DOWN", "ROUND_HALF_UP", "cobol_store", "cobol_alpha", "cobol_display", "cobol_edit", "cobol_fits"];
 
 module.exports = { PY_RUNTIME_HEADER, RUNTIME_NAMES };
